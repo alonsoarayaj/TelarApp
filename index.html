@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Telar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/dialogos.css">
+<link rel="stylesheet" href="css/estilo-y-medios.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <path d="M5 3v20M11 3v20M17 3v20M23 3v20" stroke="var(--ink-2)" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+        <path d="M2 18c5-1 4-9 9-9s5 8 13 6" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>Telar</span>
+    </div>
+    <input id="storyTitle" type="text" aria-label="Título de la historia" placeholder="Título de la historia">
+    <button class="btn theme" id="btnTheme" type="button" aria-label="Cambiar entre modo claro y modo oscuro"></button>
+    <div class="actions">
+      <span id="saveState" class="muted" aria-live="off"></span>
+      <button class="btn" id="btnAdd" type="button">+ Nuevo pasaje</button>
+      <button class="btn" id="btnUndo" type="button">Deshacer</button>
+      <div class="zoom">
+        <button class="btn icon" id="zOut" type="button" aria-label="Alejar">−</button>
+        <span id="zLabel">100%</span>
+        <button class="btn icon" id="zIn" type="button" aria-label="Acercar">+</button>
+      </div>
+      <button class="btn" id="btnFile" type="button">Guardar y abrir</button>
+      <button class="btn primary" id="btnPlay" type="button">Jugar</button>
+    </div>
+  </header>
+  <main class="work">
+    <section class="canvas-wrap" id="wrap" aria-label="Mapa de la historia">
+      <div id="sizer"><div id="world">
+        <svg id="links" aria-hidden="true"></svg>
+        <div id="cards"></div>
+      </div></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Editor de pasaje"></aside>
+  </main>
+</div>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Probar la historia">
+  <div class="player-bar">
+    <button class="btn" id="plClose" type="button">Cerrar</button>
+    <button class="btn" id="plBack" type="button">Volver</button>
+    <button class="btn" id="plRestart" type="button">Reiniciar</button>
+    <button class="btn" id="plMusic" type="button" hidden>Música: sí</button>
+    <span class="where" id="plWhere"></span>
+  </div>
+  <div class="reader-wrap" id="stage"><article class="reader" id="reader"></article></div>
+</div>
+
+<div class="modal" id="fileModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+    <h2 id="fmTitle">Guardar y abrir</h2>
+    <p>Tu trabajo y los archivos que subas se guardan solo en este navegador. Descarga el proyecto para tener una copia o para seguir en otro equipo.</p>
+    <div class="row">
+      <button class="btn primary" id="dlProject" type="button">Descargar proyecto (.json)</button>
+      <button class="btn" id="dlHtml" type="button">Descargar historia jugable (.html)</button>
+    </div>
+    <p class="sub" id="dlNote" hidden>La descarga no está disponible en esta vista. Usa el texto de abajo para copiar tu proyecto.</p>
+    <div class="field">
+      <span>Abrir un proyecto guardado (reemplaza la historia actual; puedes deshacer)</span>
+      <input type="file" id="openFile" accept=".json,application/json">
+    </div>
+    <details>
+      <summary>Copiar o pegar como texto (sin archivos)</summary>
+      <textarea id="jsonBox" rows="6" aria-label="Proyecto como texto"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" id="copyJson" type="button">Copiar</button>
+        <button class="btn sm" id="loadJson" type="button">Cargar desde este texto</button>
+      </div>
+    </details>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn danger" id="newStory" type="button">Empezar historia en blanco</button>
+      <button class="btn" id="fmClose" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/nucleo.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/media.js"></script>
+<script src="js/panel-contenido.js"></script>
+<script src="js/historial.js"></script>
+<script src="js/geometria.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/estilo.js"></script>
+<script src="js/player.js"></script>
+<script src="js/exportar.js"></script>
+<script src="js/archivo.js"></script>
+<script src="js/barra.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
