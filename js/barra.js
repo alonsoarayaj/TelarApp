@@ -22,8 +22,9 @@ $('btnPublish').addEventListener('click',function(){
       headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Prefer:'return=minimal'},
       body:JSON.stringify({title:title,html:buildHtml(c)})});
   }).then(function(r){
-    if(!r.ok)throw 0;toast('Historia publicada. Aparecerá en Recientes');done();
-  }).catch(function(){toast('No se pudo publicar. Inténtalo de nuevo');done()});
+    if(r.ok){toast('Historia publicada. Aparecerá en Recientes');done();return}
+    return r.text().then(function(tx){var m='';try{var j=JSON.parse(tx);m=j.message||j.hint||''}catch(e){}throw new Error(r.status+(m?': '+m:''))});
+  }).catch(function(e){console.error('Publicar:',e);toast('No se pudo publicar ('+(e&&e.message?e.message:'sin conexión')+')');done()});
 });
 function setZoom(z){
   var cx=(wrap.scrollLeft+wrap.clientWidth/2)/zoom,cy=(wrap.scrollTop+wrap.clientHeight/2)/zoom;
