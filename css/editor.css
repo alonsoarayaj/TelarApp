@@ -2,6 +2,8 @@
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .brand{display:flex;align-items:center;gap:8px;font:700 21px/1 var(--font-display);letter-spacing:-.02em}
 .brand svg{width:26px;height:26px}
+a.brand{color:inherit;text-decoration:none}
+a.brand:hover{opacity:.8}
 #storyTitle{
   flex:1 1 200px;min-width:0;max-width:360px;padding:7px 10px;border:1px solid transparent;border-radius:8px;
   background:transparent;font:500 15px var(--font-body);
