@@ -10,6 +10,21 @@ $('btnAdd').addEventListener('click',function(){
 });
 $('btnUndo').addEventListener('click',undo);
 $('btnPlay').addEventListener('click',function(){openPlayer(story.start)});
+var publishing=false;
+$('btnPublish').addEventListener('click',function(){
+  if(publishing)return;
+  if(!SUPABASE_KEY){toast('Falta la clave de Supabase en js/nucleo.js');return}
+  publishing=true;var b=this,t=b.textContent;b.disabled=true;b.textContent='Publicando…';
+  function done(){publishing=false;b.disabled=false;b.textContent=t}
+  withData().then(function(c){
+    var title=String(c.title||'').trim().slice(0,120)||'Historia sin título';
+    return fetch(SUPABASE_URL+'/rest/v1/stories',{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Prefer:'return=minimal'},
+      body:JSON.stringify({title:title,html:buildHtml(c)})});
+  }).then(function(r){
+    if(!r.ok)throw 0;toast('Historia publicada. Aparecerá en Recientes');done();
+  }).catch(function(){toast('No se pudo publicar. Inténtalo de nuevo');done()});
+});
 function setZoom(z){
   var cx=(wrap.scrollLeft+wrap.clientWidth/2)/zoom,cy=(wrap.scrollTop+wrap.clientHeight/2)/zoom;
   zoom=z;updateSize();
