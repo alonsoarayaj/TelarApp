@@ -1,0 +1,29 @@
+/* player */
+.player{
+  position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.player-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--line);background:var(--surface);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+}
+.player-bar .where{margin-left:auto;color:var(--ink-2);font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-wrap{flex:1;overflow:auto;color:var(--ink);background-color:var(--bg);padding:40px max(20px,env(safe-area-inset-right,0px)) 80px max(20px,env(safe-area-inset-left,0px))}
+.reader{max-width:38rem;margin:0 auto;font:400 19px/1.65 Georgia,'Times New Roman',serif}
+.para{margin:0 0 1.1em;white-space:pre-line;overflow-wrap:anywhere}
+.p-title{margin:0 0 .7em;font-size:1.65em;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+.p-title.has-sub{margin-bottom:.2em}
+.p-sub{margin:0 0 1.5em;opacity:.7;font-style:italic;font-size:.95em;overflow-wrap:anywhere}
+.reader-choices{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.choice-btn{
+  text-align:left;font:500 16px/1.35 var(--font-body);padding:13px 16px;border-radius:10px;color:inherit;
+  border:1px solid var(--line);background:var(--surface);cursor:pointer;
+}
+.choice-btn:hover:not(:disabled){border-color:var(--accent)}
+@supports (background:color-mix(in srgb,red 10%,transparent)){
+  .choice-btn{border-color:color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 7%,transparent)}
+  .choice-btn:hover:not(:disabled){background:color-mix(in srgb,currentColor 14%,transparent);border-color:currentColor}
+}
+[data-align="center"] .choice-btn{text-align:center}
+.choice-btn:disabled{opacity:.5;cursor:not-allowed}
+.the-end{text-align:center;letter-spacing:.25em;text-transform:uppercase;font:600 13px var(--font-body);color:inherit;opacity:.6;margin:36px 0 0}
