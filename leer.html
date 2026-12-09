@@ -6,6 +6,8 @@ var SUPABASE_URL='https://qxjlsdemrmdazpurirtd.supabase.co',SUPABASE_KEY='sb_pub
 var id=new URLSearchParams(location.search).get('id');
 fetch(SUPABASE_URL+'/rest/v1/stories?select=html&id=eq.'+encodeURIComponent(id||''),{headers:{apikey:SUPABASE_KEY,Accept:'application/vnd.pgrst.object+json'}})
 .then(function(r){if(!r.ok)throw 0;return r.json()})
-.then(function(d){document.open();document.write(d.html);document.close()})
+.then(function(d){document.open();document.write(d.html);document.close();
+  var t=document.getElementById('t'),h=document.querySelector('h2');
+  if(t&&(/^mi historia$/i.test(t.textContent.trim())||(h&&h.textContent.trim().toLowerCase()===t.textContent.trim().toLowerCase())))t.remove()})
 .catch(function(){document.getElementById('m').textContent='No se encontró esta historia.'});
 </script></body></html>
