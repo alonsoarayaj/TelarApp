@@ -17,7 +17,7 @@ function previewBox(p){
     inner.style.fontFamily=l.font;inner.style.fontSize=Math.round(l.size*0.8)+'px';
     inner.style.textAlign=l.align;inner.style.lineHeight='1.55';
     inner.textContent='';
-    var ttl=(p.title||'').trim(),sbt=(p.subtitle||'').trim();
+    var ttl=(p.id===story.start?(story.title||''):'').trim(),sbt=(p.subtitle||'').trim();
     if(ttl){var e1=h('div',{text:ttl});e1.style.cssText='font-weight:700;font-size:1.25em;line-height:1.2;margin-bottom:'+(sbt?'2px':'8px');inner.appendChild(e1)}
     if(sbt){var e2=h('div',{text:sbt});e2.style.cssText='opacity:.7;font-style:italic;margin-bottom:8px';inner.appendChild(e2)}
     inner.appendChild(h('div',{text:plain(p).slice(0,110)||'Así se verá el texto de este pasaje.'}));
