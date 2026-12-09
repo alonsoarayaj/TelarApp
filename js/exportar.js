@@ -14,7 +14,6 @@ function buildHtml(st){
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:19px/1.65 Georgia,'Times New Roman',serif}
 @media (prefers-reduced-motion:no-preference){body{transition:background-color .5s ease,color .5s ease}}
 main{max-width:38rem;margin:0 auto;padding:40px 20px 80px}
-h1{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;opacity:.6;margin:0 0 28px}
 h2{font-size:1.65em;line-height:1.2;font-weight:700;margin:0 0 .7em;overflow-wrap:anywhere}
 h2.has-sub{margin-bottom:.2em}
 .subt{opacity:.7;font-style:italic;font-size:.95em;margin:0 0 1.5em}
@@ -55,7 +54,7 @@ iframe.media{aspect-ratio:16/9;border:0}
 .t-out-slide{animation:outSlide var(--td,500ms) ease both}
 .t-out-zoom{animation:outZoom var(--td,500ms) ease both}
 .t-out-blur{animation:outBlur var(--td,500ms) ease both}
-</style></head><body><main id="m"><h1 id="t"></h1><div id="r"></div><div class="tools"><button id="back">Volver</button><button id="again">Reiniciar</button><button id="mus" hidden>Música: sí</button></div></main>
+</style></head><body><main id="m"><div id="r"></div><div class="tools"><button id="back">Volver</button><button id="again">Reiniciar</button><button id="mus" hidden>Música: sí</button></div></main>
 <script type="application/json" id="d">__DATA__<\/script>
 <script>
 (function(){
@@ -68,7 +67,7 @@ var bgm={a:null,key:'',on:true,wait:0};function srcOf(m){return Promise.resolve(
 __FNS__
 var r=document.getElementById('r'),main=document.getElementById('m');
 var off=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-document.getElementById('t').textContent=S.title;document.title=S.title;
+document.title=S.title;
 function lum(h){return 0.2126*parseInt(h.substr(1,2),16)/255+0.7152*parseInt(h.substr(3,2),16)/255+0.0722*parseInt(h.substr(5,2),16)/255}
 function look(p){
   var s=p.style||{},bg=s.bg||'',fg=s.fg||(bg?(lum(bg)>0.55?'#1B2036':'#F4F5FA'):'');
@@ -91,7 +90,7 @@ function draw(){
   var l=look(p);
   document.body.style.backgroundColor=l.bg;document.body.style.color=l.fg;
   main.style.fontFamily=l.font;main.style.fontSize=l.size+'px';main.style.textAlign=l.align;main.setAttribute('data-align',l.align);
-  var ttl=(p.title||'').trim(),sbt=(p.subtitle||'').trim();
+  var ttl=(cur===S.start?(S.title||''):'').trim(),sbt=(p.subtitle||'').trim();
   if(ttl){var h2=document.createElement('h2');h2.textContent=ttl;if(sbt)h2.className='has-sub';r.appendChild(h2)}
   if(sbt){var sb=document.createElement('p');sb.className='subt';sb.textContent=sbt;r.appendChild(sb)}
   (p.paras||[]).forEach(function(t){if(typeof t==='object'){var el=mkMedia(t);if(el)r.appendChild(el)}else if(t.trim()){var e=document.createElement('p');e.textContent=t.trim();r.appendChild(e)}});
