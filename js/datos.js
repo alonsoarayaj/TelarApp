@@ -37,7 +37,7 @@ function rawSample(){
   ]};
 }
 function blankStory(){
-  return normalize({title:'Mi historia',start:'p1',passages:[{id:'p1',title:'Inicio',x:80,y:80,text:'',choices:[]}]});
+  return normalize({title:'',start:'p1',passages:[{id:'p1',title:'',x:80,y:80,text:'',choices:[]}]});
 }
 function parasOf(p){
   var a=Array.isArray(p.paras)?p.paras.map(normMedia)
@@ -62,7 +62,7 @@ function normalize(o){
     if(!out.length)return null;
     out.forEach(function(p){p.choices.forEach(function(c){if(c.to&&!seen[c.to])c.to=null})});
     var start=out[0].id;
-    var T=String(o.title||'Mi historia'),f0=out[0];
+    var T=String(o.title==null?'':o.title),f0=out[0];
     function custom(x){x=String(x).trim();return x!==''&&x!=='Mi historia'&&x!=='Inicio'}
     if(!custom(T)&&custom(f0.title))T=f0.title;
     f0.title=T;
