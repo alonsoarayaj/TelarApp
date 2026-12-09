@@ -1,6 +1,12 @@
 'use strict';
 /* ---------- toolbar ---------- */
-$('storyTitle').addEventListener('input',function(){beforeEdit('title');story.title=this.value;persist()});
+$('storyTitle').addEventListener('input',function(){
+  beforeEdit('title');story.title=this.value;
+  var f=getP(story.start);if(f)f.title=this.value;
+  renderCards();renderLinks();
+  var ft=$('f-title');if(ft&&selId===story.start)ft.value=this.value;
+  persist();
+});
 $('btnAdd').addEventListener('click',function(){
   snap();
   var cx=(wrap.scrollLeft+wrap.clientWidth/2)/zoom-W/2,cy=(wrap.scrollTop+wrap.clientHeight/2)/zoom-H/2;
