@@ -31,7 +31,7 @@ function drawPlayer(){
   $('plWhere').textContent='Probando: '+(p.title||'Sin título');
   applyLook($('stage'),r,p);
   var any=false;
-  var ttl=(p.title||'').trim(),sbt=(p.subtitle||'').trim();
+  var ttl=(p.id===story.start?(story.title||''):'').trim(),sbt=(p.subtitle||'').trim();
   if(ttl)r.appendChild(h('h2',{class:'p-title'+(sbt?' has-sub':''),text:ttl}));
   if(sbt)r.appendChild(h('p',{class:'p-sub',text:sbt}));
   p.paras.forEach(function(t){if(typeof t==='object'){var el=mkMedia(t);if(el){any=true;r.appendChild(el)}}else if(t.trim()){any=true;r.appendChild(h('p',{class:'para',text:t.trim()}))}});
