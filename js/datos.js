@@ -62,7 +62,11 @@ function normalize(o){
     if(!out.length)return null;
     out.forEach(function(p){p.choices.forEach(function(c){if(c.to&&!seen[c.to])c.to=null})});
     var start=out[0].id;
-    return {title:String(o.title||'Mi historia'),start:start,n:out.length+1,cc:cc,passages:out};
+    var T=String(o.title||'Mi historia'),f0=out[0];
+    function custom(x){x=String(x).trim();return x!==''&&x!=='Mi historia'&&x!=='Inicio'}
+    if(!custom(T)&&custom(f0.title))T=f0.title;
+    f0.title=T;
+    return {title:T,start:start,n:out.length+1,cc:cc,passages:out};
   }catch(e){return null}
 }
 function load(){
