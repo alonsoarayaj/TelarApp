@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- start ---------- */
-var saved=load();story=saved||sampleStory();
+var saved=load();story=saved||blankStory();
 renderAll();if(saved)sweep();
 $('saveState').textContent='Autoguardado activo';
 try{
