@@ -27,7 +27,7 @@ function renderOverview(){
     h('ul',{class:'help'},[
       h('li',{text:'Haz clic en un pasaje para escribirlo.'}),
       h('li',{text:'Arrástralo para ordenar el mapa.'}),
-      h('li',{text:'Cada pasaje muestra su título, un subtítulo opcional y los párrafos, imágenes y videos que añadas.'}),
+      h('li',{text:'La historia muestra su título una sola vez, al comenzar. Cada pasaje puede tener un subtítulo opcional y los párrafos, imágenes y videos que añadas.'}),
       h('li',{text:'Cada elección es un botón con un destino. Se crea desde la lista, sin escribir código.'}),
       h('li',{text:'El primer pasaje es siempre el inicio de la historia.'}),
       h('li',{text:'Un pasaje sin elecciones es un final.'})
@@ -60,12 +60,12 @@ function renderPanel(){
   ])]));
 
   var title=h('input',{type:'text',id:'f-title',placeholder:'Nombre del pasaje'});title.value=p.title;
-  title.addEventListener('input',function(){beforeEdit('t'+p.id);p.title=title.value;renderCards();renderLinks();persist()});
+  title.addEventListener('input',function(){beforeEdit('t'+p.id);p.title=title.value;if(p.id===story.start){story.title=title.value;$('storyTitle').value=title.value}renderCards();renderLinks();persist()});
   var sub=h('input',{type:'text',id:'f-sub',placeholder:'Opcional. Por ejemplo «Capítulo 1» o una frase breve'});sub.value=p.subtitle||'';
   sub.addEventListener('input',function(){beforeEdit('u'+p.id);p.subtitle=sub.value;persist()});
   panel.appendChild(mod([
     h('h3',{text:'Encabezado'}),
-    h('label',{class:'field'},[h('span',{text:'Título (se muestra en el pasaje)'}),title]),
+    h('label',{class:'field'},[h('span',{text:p.id===story.start?'Título de la historia (se muestra una sola vez, al comenzar)':'Nombre del pasaje (solo para el mapa; no se muestra al leer)'}),title]),
     h('label',{class:'field'},[h('span',{text:'Subtítulo (opcional)'}),sub])
   ]));
 
