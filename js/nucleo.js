@@ -1,5 +1,5 @@
 'use strict';
-var W=196,H=112,KEY='telar:story:v1';
+var W=206,H=118,KEY='telar:story:v1';
 var story=null,selId=null,zoom=1,undoStack=[],lastKey=null,lastAt=0,saveTimer=null,toastTimer=null,dl=null;
 /* Supabase: aquí se guardan las historias publicadas (aparecen en «Recientes» de Telar). */
 var SUPABASE_URL='https://qxjlsdemrmdazpurirtd.supabase.co',SUPABASE_KEY='sb_publishable_3SiKufi9GFibsJ5Xlr77dQ_3ruTDqZD';
