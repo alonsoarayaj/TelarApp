@@ -8,18 +8,18 @@ function buildHtml(st){
   var data=JSON.stringify({title:st.title,start:st.start,passages:st.passages.map(function(p){
     return {id:p.id,title:p.title,subtitle:p.subtitle,paras:p.paras,music:p.music,style:p.style,enter:p.enter,exit:p.exit,choices:p.choices.map(function(c){return {label:c.label,to:c.to}})};
   })}).replace(/</g,'\\u003c');
-  var tpl=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title><style>
-:root{--bg:#F4F5FA;--ink:#1B2036;--line:#D3D8E6;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#10131E;--ink:#E7EAF6;--line:#2C3350;color-scheme:dark}}
+  var tpl=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#F5EFE5;--ink:#30231B;--line:#DFD1BF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#241811;--ink:#F5EAD9;--line:#5B4332;color-scheme:dark}}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:19px/1.65 Georgia,'Times New Roman',serif}
 @media (prefers-reduced-motion:no-preference){body{transition:background-color .5s ease,color .5s ease}}
 main{max-width:38rem;margin:0 auto;padding:40px 20px 80px}
-h2{font-size:1.65em;line-height:1.2;font-weight:700;margin:0 0 .7em;overflow-wrap:anywhere}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:1.65em;line-height:1.2;font-weight:700;margin:0 0 .7em;overflow-wrap:anywhere}
 h2.has-sub{margin-bottom:.2em}
 .subt{opacity:.7;font-style:italic;font-size:.95em;margin:0 0 1.5em}
 p{margin:0 0 1.1em;white-space:pre-line;overflow-wrap:anywhere}
 .ch{display:flex;flex-direction:column;gap:10px;margin-top:28px}
-button{font:500 16px/1.35 system-ui,sans-serif;text-align:left;padding:13px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button{font:600 16px/1.4 'DM Sans',system-ui,sans-serif;text-align:left;padding:13px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 @supports (background:color-mix(in srgb,red 10%,transparent)){
 button{border-color:color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 7%,transparent)}
 button:hover:not(:disabled){background:color-mix(in srgb,currentColor 14%,transparent);border-color:currentColor}
