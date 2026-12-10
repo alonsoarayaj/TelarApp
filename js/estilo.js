@@ -1,8 +1,8 @@
 'use strict';
 /* ---------- style and transitions (panel sections) ---------- */
 var secOpen={style:false,trans:false,music:false};
-var BGS=[['#F6F7FB','Claro'],['#EFE6D2','Papel'],['#F2D58A','Dorado'],['#12384A','Mar'],['#16302B','Bosque'],['#3A1626','Vino'],['#14172B','Noche'],['#000000','Negro']];
-var FGS=[['#F4F5FA','Claro'],['#1B2036','Oscuro'],['#F2D58A','Dorado'],['#7FD6C2','Menta']];
+var BGS=[['#FBF7F0','Claro'],['#EFE5D7','Papel'],['#E8C58F','Dorado'],['#294C50','Mar'],['#334638','Bosque'],['#653B3B','Vino'],['#302219','Noche'],['#17110D','Negro']];
+var FGS=[['#FFF8EF','Claro'],['#30231B','Oscuro'],['#D97720','Dorado'],['#82906A','Oliva']];
 var ENTER_L={none:'Ninguna',fade:'Fundido',up:'Sube desde abajo',slide:'Entra desde la derecha',zoom:'Zoom suave',blur:'Desenfoque'};
 var EXIT_L={none:'Ninguna',fade:'Fundido',up:'Sube y se va',slide:'Sale hacia la izquierda',zoom:'Zoom suave',blur:'Desenfoque'};
 var SPEED_L=[['fast','Rápida'],['normal','Normal'],['slow','Lenta']];
