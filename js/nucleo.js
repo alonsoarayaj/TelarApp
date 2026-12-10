@@ -3,6 +3,7 @@ var W=206,H=118,KEY='telar:story:v1';
 var story=null,selId=null,zoom=1,undoStack=[],lastKey=null,lastAt=0,saveTimer=null,toastTimer=null,dl=null;
 /* Supabase: aquí se guardan las historias publicadas (aparecen en «Recientes» de Telar). */
 var SUPABASE_URL='https://qxjlsdemrmdazpurirtd.supabase.co',SUPABASE_KEY='sb_publishable_pib7hj2GDRmXbiQ8sPpJwg_IbdnajHn';
+var supabaseClient=window.supabase&&window.supabase.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 var ZOOMS=[0.5,0.65,0.8,1,1.25,1.5];
 var FONTS={serif:'Georgia,"Times New Roman",serif',sans:'system-ui,-apple-system,"Segoe UI",sans-serif',classic:'"Palatino Linotype",Palatino,"Book Antiqua",serif',mono:'ui-monospace,Menlo,Consolas,"Courier New",monospace'};
 var SIZES={s:17,m:19,l:23},SPEEDS={fast:250,normal:500,slow:1000};
