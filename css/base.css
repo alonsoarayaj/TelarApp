@@ -45,3 +45,32 @@ body{
 }
 button,input,select,textarea{font:inherit;color:inherit}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+
+/* Telar · identidad cálida editorial */
+:root{
+  --bg:#F5EFE5; --surface:#FBF7F0; --surface-2:#EFE5D7; --canvas:#E9DFD1; --dot:#CDBDAA;
+  --ink:#30231B; --ink-2:#796B5E; --line:#DFD1BF;
+  --accent:#9E431F; --accent-ink:#FFF8EF; --thread:#B77A51;
+  --start:#B86A20; --start-bg:#F3E1C7; --start-ink:#704015;
+  --warn:#A63E2B; --shadow:0 2px 5px rgba(65,43,24,.05),0 12px 30px rgba(65,43,24,.07);
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#241811; --surface:#302219; --surface-2:#3B2A20; --canvas:#1D140F; --dot:#4A3426;
+  --ink:#F5EAD9; --ink-2:#C0AD99; --line:#5B4332;
+  --accent:#E2A04D; --accent-ink:#2B1B10; --thread:#B77A51;
+  --start:#E9A044; --start-bg:#4A321D; --start-ink:#F5D5A6;
+  --warn:#F09A78; --shadow:0 2px 6px rgba(0,0,0,.18),0 14px 36px rgba(0,0,0,.22);
+  color-scheme:dark;
+}
+body{transition:background-color .22s ease,color .22s ease}
+:root[data-theme="dark"]{
+  --bg:#241811; --surface:#302219; --surface-2:#3B2A20; --canvas:#1D140F; --dot:#4A3426;
+  --ink:#F5EAD9; --ink-2:#C0AD99; --line:#5B4332;
+  --accent:#E2A04D; --accent-ink:#2B1B10; --thread:#B77A51;
+  --start:#E9A044; --start-bg:#4A321D; --start-ink:#F5D5A6;
+  --warn:#F09A78; --shadow:0 2px 6px rgba(0,0,0,.18),0 14px 36px rgba(0,0,0,.22);
+  color-scheme:dark;
+}
