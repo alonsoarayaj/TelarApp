@@ -27,3 +27,11 @@
 [data-align="center"] .choice-btn{text-align:center}
 .choice-btn:disabled{opacity:.5;cursor:not-allowed}
 .the-end{text-align:center;letter-spacing:.25em;text-transform:uppercase;font:600 13px var(--font-body);color:inherit;opacity:.6;margin:36px 0 0}
+
+/* Lectura: marco neutro y tipografía editorial */
+.player{background:var(--bg)}
+.player-bar{background:var(--surface);border-color:var(--line);padding-block:12px}
+.reader-wrap{background:var(--bg);padding-top:clamp(28px,6vh,64px)}
+.reader{font-family:Georgia,'Palatino Linotype',serif;line-height:1.72;max-width:40rem}
+.p-title{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.025em}
+.choice-btn{border-radius:13px;padding:14px 17px;font-weight:600}
