@@ -6,7 +6,7 @@ var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 function curTheme(){var t=document.documentElement.getAttribute('data-theme');return t||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}
 function applyTheme(t,save){
   document.documentElement.setAttribute('data-theme',t);
-  $('btnTheme').innerHTML=(t==='dark'?SUN+'<span>Modo claro</span>':MOON+'<span>Modo oscuro</span>');
+  $('btnTheme').innerHTML=(t==='dark'?SUN:MOON);$('btnTheme').setAttribute('data-mode',t);$('btnTheme').setAttribute('aria-label',t==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');$('btnTheme').setAttribute('title',t==='dark'?'Modo claro':'Modo oscuro');
   if(save){try{localStorage.setItem(TKEY,t)}catch(e){}}
 }
 $('btnTheme').addEventListener('click',function(){applyTheme(curTheme()==='dark'?'light':'dark',true)});
