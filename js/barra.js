@@ -17,20 +17,25 @@ $('btnAdd').addEventListener('click',function(){
 $('btnUndo').addEventListener('click',undo);
 $('btnPlay').addEventListener('click',function(){openPlayer(story.start)});
 var publishing=false;
-$('btnPublish').addEventListener('click',function(){
+$('btnPublish').addEventListener('click',async function(){
   if(publishing)return;
   if(!SUPABASE_KEY){toast('Falta la clave de Supabase en js/nucleo.js');return}
+  if(!supabaseClient){toast('No se pudo cargar el servicio de cuentas. Recarga la página.');return}
   publishing=true;var b=this,t=b.textContent;b.disabled=true;b.textContent='Publicando…';
   function done(){publishing=false;b.disabled=false;b.textContent=t}
-  withData().then(function(c){
+  try{
+    var result=await supabaseClient.auth.getSession();
+    if(result.error)throw result.error;
+    var session=result.data&&result.data.session;
+    if(!session){toast('Inicia sesión en Telar antes de publicar.');done();return}
+    var c=await withData();
     var title=String(c.title||'').trim().slice(0,120)||'Historia sin título';
-    return fetch(SUPABASE_URL+'/rest/v1/stories',{method:'POST',
-      headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Prefer:'return=minimal'},
+    var r=await fetch(SUPABASE_URL+'/rest/v1/stories',{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,Prefer:'return=minimal'},
       body:JSON.stringify({title:title,html:buildHtml(c)})});
-  }).then(function(r){
-    if(r.ok){toast('Historia publicada. Aparecerá en Recientes');done();return}
-    return r.text().then(function(tx){var m='';try{var j=JSON.parse(tx);m=j.message||j.hint||''}catch(e){}throw new Error(r.status+(m?': '+m:''))});
-  }).catch(function(e){console.error('Publicar:',e);toast('No se pudo publicar ('+(e&&e.message?e.message:'sin conexión')+')');done()});
+    if(r.ok){toast('Historia publicada. Aparecerá en Trabajos recientes.');done();return}
+    var tx=await r.text(),m='';try{var j=JSON.parse(tx);m=j.message||j.hint||''}catch(e){}throw new Error(r.status+(m?': '+m:''));
+  }catch(e){console.error('Publicar:',e);toast('No se pudo publicar ('+(e&&e.message?e.message:'sin conexión')+')');done()}
 });
 function setZoom(z){
   var cx=(wrap.scrollLeft+wrap.clientWidth/2)/zoom,cy=(wrap.scrollTop+wrap.clientHeight/2)/zoom;
