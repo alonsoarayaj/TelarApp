@@ -37,6 +37,7 @@ function publishNow(session){
     console.error('Publicar:',e);
     var m=(e&&e.message)||'sin conexión',code=e&&e.code;
     if(code==='42501'||/row-level security/i.test(m))toast('Tu cuenta no tiene permiso para publicar: faltan las reglas (RLS) de la tabla stories');
+    else if(code==='23503')toast('Tu cuenta aún no tiene perfil: ejecuta el script de cuentas (telar-cuentas.sql) en Supabase');
     else if(/jwt|token/i.test(m)){toast('Tu sesión venció. Inicia sesión de nuevo');acWaiting=true;openAccount('Inicia sesión para publicar')}
     else toast('No se pudo publicar ('+(code?code+': ':'')+m+')');
     done();
