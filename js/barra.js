@@ -17,25 +17,39 @@ $('btnAdd').addEventListener('click',function(){
 $('btnUndo').addEventListener('click',undo);
 $('btnPlay').addEventListener('click',function(){openPlayer(story.start)});
 var publishing=false;
-$('btnPublish').addEventListener('click',async function(){
+function publishNow(session){
+  if(publishing||!session)return;
+  publishing=true;var btn=$('btnPublish'),label=btn.textContent;btn.disabled=true;btn.textContent='Publicando…';
+  function done(){publishing=false;btn.disabled=false;btn.textContent=label}
+  withData().then(function(c){
+    var title=String(c.title||'').trim().slice(0,120)||'Historia sin título',html=buildHtml(c);
+    return sb.from('stories').insert({title:title,html:html,author_id:session.user.id}).then(function(r){
+      /* si la columna author_id aún no existe, publica igual pero avisa */
+      if(r.error&&/author_id/.test(r.error.message||''))
+        return sb.from('stories').insert({title:title,html:html}).then(function(r2){r2.noAuthor=true;return r2});
+      return r;
+    });
+  }).then(function(r){
+    if(r.error)throw r.error;
+    toast(r.noAuthor?'Historia publicada sin autor: falta ejecutar el SQL de cuentas':'Historia publicada. Aparecerá en Recientes');
+    done();
+  }).catch(function(e){
+    console.error('Publicar:',e);
+    var m=(e&&e.message)||'sin conexión',code=e&&e.code;
+    if(code==='42501'||/row-level security/i.test(m))toast('Tu cuenta no tiene permiso para publicar: faltan las reglas (RLS) de la tabla stories');
+    else if(/jwt|token/i.test(m)){toast('Tu sesión venció. Inicia sesión de nuevo');acWaiting=true;openAccount('Inicia sesión para publicar')}
+    else toast('No se pudo publicar ('+(code?code+': ':'')+m+')');
+    done();
+  });
+}
+$('btnPublish').addEventListener('click',function(){
   if(publishing)return;
-  if(!SUPABASE_KEY){toast('Falta la clave de Supabase en js/nucleo.js');return}
-  if(!supabaseClient){toast('No se pudo cargar el servicio de cuentas. Recarga la página.');return}
-  publishing=true;var b=this,t=b.textContent;b.disabled=true;b.textContent='Publicando…';
-  function done(){publishing=false;b.disabled=false;b.textContent=t}
-  try{
-    var result=await supabaseClient.auth.getSession();
-    if(result.error)throw result.error;
-    var session=result.data&&result.data.session;
-    if(!session){toast('Inicia sesión en Telar antes de publicar.');done();return}
-    var c=await withData();
-    var title=String(c.title||'').trim().slice(0,120)||'Historia sin título';
-    var r=await fetch(SUPABASE_URL+'/rest/v1/stories',{method:'POST',
-      headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,Prefer:'return=minimal'},
-      body:JSON.stringify({title:title,html:buildHtml(c)})});
-    if(r.ok){toast('Historia publicada. Aparecerá en Trabajos recientes.');done();return}
-    var tx=await r.text(),m='';try{var j=JSON.parse(tx);m=j.message||j.hint||''}catch(e){}throw new Error(r.status+(m?': '+m:''));
-  }catch(e){console.error('Publicar:',e);toast('No se pudo publicar ('+(e&&e.message?e.message:'sin conexión')+')');done()}
+  if(!sb){toast('No se pudo cargar el servicio de cuentas. Recarga la página');return}
+  sb.auth.getSession().then(function(r){
+    var s=r&&r.data&&r.data.session;
+    if(!s){acWaiting=true;openAccount('Inicia sesión para publicar');return}
+    publishNow(s);
+  });
 });
 function setZoom(z){
   var cx=(wrap.scrollLeft+wrap.clientWidth/2)/zoom,cy=(wrap.scrollTop+wrap.clientHeight/2)/zoom;
